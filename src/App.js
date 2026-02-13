@@ -9,7 +9,11 @@ const messages = [
 export default function App() {
   return (
     <div>
-      <Steps /> <Steps />
+      <Steps />
+      <StepMessages step={1}>
+        <p>Pass in content</p>
+        <p>👌</p>
+      </StepMessages>
     </div>
   );
 }
@@ -38,26 +42,50 @@ function Steps() {
             <div className={steps >= 3 ? "active" : ""}>3</div>
           </div>
 
-          <p className="message">
+          {/* <p className="message">
             Step {steps}:{messages[steps - 1]}
-          </p>
+          </p> */}
+
+          <StepMessages step={steps}>{messages[steps - 1]}</StepMessages>
 
           <div className="buttons">
-            <button
-              style={{ backgroundColor: "#7950f2", color: "#fff" }}
+            <Button
+              bgColor="#7950f2"
+              textColor="#fff"
               onClick={handlePrevious}
-            >
-              Previous
-            </button>
-            <button
-              style={{ backgroundColor: "#7950f2", color: "#fff" }}
+              text="Previous"
+            />
+            <Button
+              bgColor="#7950f2"
+              textColor="#fff"
               onClick={handleNext}
-            >
-              Next
-            </button>
+              text="Next"
+            />
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function StepMessages({ steps, children }) {
+  return (
+    <div className="message">
+      <h3> Step {steps}</h3>
+      {children}
+    </div>
+  );
+}
+
+function Button({ textColor, bgColor, onClick, text }) {
+  return (
+    <div>
+      <button
+        style={{ backgroundColor: bgColor, color: textColor }}
+        onClick={onClick}
+      >
+        {text}
+      </button>
     </div>
   );
 }
